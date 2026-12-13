@@ -4,7 +4,7 @@ import { world, system, ItemStack } from "@minecraft/server";
 world.afterEvents.playerSpawn.subscribe((eventData) => {
     if (eventData.initialSpawn) {
         eventData.player.sendMessage("§a[Система] Мод «Киты» загружен!");
-        eventData.player.sendMessage("§eЧтобы получить стартовый набор, напиши в чат: §bкит старт");
+        eventData.player.sendMessage("§eЧтобы получить стартовый набор, напиши в чат: §bкитстарт");
     }
 });
 
@@ -14,8 +14,8 @@ world.beforeEvents.chatSend.subscribe((eventData) => {
     // Приводим сообщение к нижнему регистру и убираем лишние пробелы
     const message = eventData.message.trim().toLowerCase();
 
-    // Если игрок написал "кит старт"
-    if (message === "кит старт") {
+    // Ловим слово "китстарт" (слитно)
+    if (message === "китстарт") {
         eventData.cancel = true; // Скрываем сообщение из чата
         giveKit(player);
     }
